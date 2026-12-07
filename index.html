@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kemal vs. Park Leadership Spectrum</title>
+  <style>
+    :root {
+      --bg: #111111;
+      --card: #1b1b1b;
+      --card-hover: #242424;
+      --text: #f5f5f3;
+      --muted: #b5b5b0;
+      --border: #2e2e2e;
+      --kemal: #e11d48;
+      --park: #2563eb;
+      --accent: #facc15;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 28px 16px 60px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 40px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    .progress-wrap {
+      margin-bottom: 18px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #2b2b2b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .question-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      line-height: 1.35;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: #141414;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .option-btn:hover {
+      background: var(--card-hover);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .opt-tag {
+      font-weight: 800;
+      font-size: 13px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #27272a;
+      color: var(--text);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    .ghost-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .ghost-btn:hover:not(:disabled) {
+      color: var(--text);
+      border-color: #555;
+    }
+
+    .ghost-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .primary-btn {
+      background: var(--accent);
+      color: #111111;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 22px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .primary-btn:hover {
+      opacity: 0.92;
+    }
+
+    /* Result styles */
+    .result-tier {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .result-title {
+      font-size: clamp(24px, 4.5vw, 32px);
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .result-desc {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 22px;
+    }
+
+    .spectrum-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .kemal-text { color: #fb7185; }
+    .park-text { color: #60a5fa; }
+
+    .spectrum-bar {
+      position: relative;
+      height: 18px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--kemal) 0%, #52525b 50%, var(--park) 100%);
+      margin-bottom: 10px;
+    }
+
+    .spectrum-marker {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 4px solid #111111;
+      box-shadow: 0 0 0 2px #ffffff;
+      transition: left 0.35s ease;
+    }
+
+    .score-readout {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 22px;
+      color: var(--text);
+    }
+
+    .note-box {
+      background: #141414;
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    .note-box strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .note-box span {
+      color: var(--muted);
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Start Screen -->
+    <div id="start-screen" class="card">
+      <div class="badge">Comparative Politics Interactive</div>
+      <h1>Kemal vs. Park<br/>Leadership Spectrum</h1>
+      <p class="subtitle">
+        Answer 6 short questions to see where your modernization and leadership instincts fall between Mustafa Kemal Atatürk and Park Chung-hee.
+      </p>
+      <button id="start-btn" class="primary-btn">Start the 6-Question Check</button>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quiz-screen" class="card hidden">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="q-counter">Question 1 of 6</span>
+          <span id="q-category">Nation-Building &amp; Identity</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <h2 id="q-text" class="question-title"></h2>
+      <div id="options-box" class="options"></div>
+
+      <div class="nav-row">
+        <button id="prev-btn" class="ghost-btn">Previous</button>
+        <button id="restart-mid-btn" class="ghost-btn">Reset</button>
+      </div>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="result-screen" class="card hidden">
+      <div id="result-tier" class="result-tier"></div>
+      <h2 id="result-title" class="result-title"></h2>
+      <p id="result-desc" class="result-desc"></p>
+
+      <div class="spectrum-labels">
+        <span class="kemal-text">Kemal</span>
+        <span class="park-text">Park</span>
+      </div>
+      <div class="spectrum-bar">
+        <div id="spectrum-marker" class="spectrum-marker" style="left: 50%;"></div>
+      </div>
+      <div id="score-readout" class="score-readout"></div>
+
+      <div class="note-box">
+        <strong>Shared Ground (Similarities)</strong>
+        <span>Both came from military backgrounds, pushed reforms from above, and placed strong weight on national identity.</span>
+      </div>
+      <div class="note-box">
+        <strong>Contextual Contrast (Differences)</strong>
+        <span id="context-note"></span>
+      </div>
+
+      <div class="nav-row" style="margin-top: 20px;">
+        <button id="retry-btn" class="primary-btn">Take It Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        category: "Nation-Building & Identity",
+        text: "A new era begins after war and collapse. What is your top priority to unite the country?",
+        a: "Build a brand-new secular civic identity through new laws, education, and public institutions.",
+        b: "Rally national pride, self-reliance, and collective determination to overcome past scars and poverty."
+      },
+      {
+        category: "Tradition & Religion",
+        text: "Traditional and religious customs still shape daily life. How do you handle them?",
+        a: "Actively separate religion from politics and reform traditional customs through state authority.",
+        b: "Avoid direct clashes over religion and focus state energy on practical economic modernization."
+      },
+      {
+        category: "Style of Top-Down Reform",
+        text: "You are driving rapid modernization from the top down. Where do you focus first?",
+        a: "Redesign the state's legal, cultural, and symbolic rules from the center outward.",
+        b: "Pair national 5-year economic plans with local village-level mobilization to raise rural incomes."
+      },
+      {
+        category: "Power & Political Opposition",
+        text: "Political instability threatens your reform agenda. What is your response?",
+        a: "Consolidate authority around a single ruling movement and eliminate competing political alternatives.",
+        b: "Centralize executive power in the name of national security and fast-track economic growth."
+      },
+      {
+        category: "Foreign Policy Posture",
+        text: "Major powers are competing around your region. How do you position your country?",
+        a: "Guard national sovereignty strictly and balance between rival powers without full alignment.",
+        b: "Secure key security alliances while pursuing concrete overseas contracts, trade, and foreign currency."
+      },
+      {
+        category: "Measure of Success",
+        text: "Ten years later, how do you judge whether your leadership succeeded?",
+        a: "Whether the country's institutions, laws, and national identity were fundamentally transformed.",
+        b: "Whether factories, infrastructure, exports, and living standards visibly grew."
+      }
+    ];
+
+    // answers[i] stores 'A' or 'B'
+    let answers = Array(questions.length).fill(null);
+    let currentIdx = 0;
+
+    const startScreen = document.getElementById("start-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultScreen = document.getElementById("result-screen");
+
+    const startBtn = document.getElementById("start-btn");
+    const prevBtn = document.getElementById("prev-btn");
+    const restartMidBtn = document.getElementById("restart-mid-btn");
+    const retryBtn = document.getElementById("retry-btn");
+
+    const qCounter = document.getElementById("q-counter");
+    const qCategory = document.getElementById("q-category");
+    const progressFill = document.getElementById("progress-fill");
+    const qText = document.getElementById("q-text");
+    const optionsBox = document.getElementById("options-box");
+
+    function showScreen(screen) {
+      startScreen.classList.add("hidden");
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      screen.classList.remove("hidden");
+    }
+
+    function renderQuestion() {
+      const q = questions[currentIdx];
+      qCounter.textContent = `Question ${currentIdx + 1} of ${questions.length}`;
+      qCategory.textContent = q.category;
+      progressFill.style.width = `${((currentIdx + 1) / questions.length) * 100}%`;
+      qText.textContent = q.text;
+      prevBtn.disabled = currentIdx === 0;
+
+      optionsBox.innerHTML = "";
+
+      ["A", "B"].forEach((choice) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        if (answers[currentIdx] === choice) {
+          btn.style.borderColor = "#facc15";
+        }
+
+        const tag = document.createElement("span");
+        tag.className = "opt-tag";
+        tag.textContent = choice;
+
+        const label = document.createElement("span");
+        label.textContent = choice === "A" ? q.a : q.b;
+
+        btn.appendChild(tag);
+        btn.appendChild(label);
+
+        btn.addEventListener("click", () => {
+          answers[currentIdx] = choice;
+          if (currentIdx < questions.length - 1) {
+            currentIdx += 1;
+            renderQuestion();
+          } else {
+            renderResult();
+          }
+        });
+
+        optionsBox.appendChild(btn);
+      });
+    }
+
+    function getResultProfile(bCount) {
+      // bCount is 0..6; Park percentage = (bCount / 6) * 100, Kemal = 100 - parkPct
+      const parkPct = Math.round((bCount / questions.length) * 100);
+      const kemalPct = 100 - parkPct;
+
+      if (bCount <= 1) {
+        return {
+          tier: "Tier 1 · Strong Kemal Pole (83–100% Kemal)",
+          title: "Institutional & Secular Reformer",
+          desc: "Your answers lean heavily toward structural institutional change, state-led secularism, and strict sovereignty guardrails characteristic of Mustafa Kemal's state-building model.",
+          context: "In Türkiye, top-down secularization and identity shifts unfolded across a sharp centre-periphery divide and minority/assimilation tensions.",
+          kemalPct,
+          parkPct
+        };
+      } else if (bCount === 2) {
+        return {
+          tier: "Tier 2 · Kemal-Leaning (67% Kemal / 33% Park)",
+          title: "Kemal-Leaning State Builder",
+          desc: "You prioritize systemic and identity-driven reform from the top while leaving room for practical economic or security adjustments.",
+          context: "Comparing institutional redesign with developmental mobilization highlights how state authority operates differently across historical settings.",
+          kemalPct,
+          parkPct
+        };
+      } else if (bCount === 3) {
+        return {
+          tier: "Tier 3 · Balanced Center (50% Kemal / 50% Park)",
+          title: "Dual-Track Modernizer",
+          desc: "You split evenly between institutional/identity transformation and pragmatic growth/mobilization—reflecting how both leaders used top-down power in distinct ways.",
+          context: "Even when leaders share top-down drive and national identity themes, outcomes diverge between secularization/centre-periphery dynamics and targeted developmental mobilization like Saemaul Undong.",
+          kemalPct,
+          parkPct
+        };
+      } else if (bCount === 4) {
+        return {
+          tier: "Tier 4 · Park-Leaning (33% Kemal / 67% Park)",
+          title: "Park-Leaning Growth Strategist",
+          desc: "Your choices favor concrete economic targets, external linkages, and organized mobilization while retaining elements of top-down structural reform.",
+          context: "South Korea's trajectory combined centralized planning and rural mobilization such as Saemaul Undong with outward economic and security alignment.",
+          kemalPct,
+          parkPct
+        };
+      } else {
+        return {
+          tier: "Tier 5 · Strong Park Pole (83–100% Park)",
+          title: "Developmental & Pragmatic Mobilizer",
+          desc: "You lean strongly toward measurable economic growth, infrastructure and export expansion, and practical security/economic alignment associated with Park Chung-hee's developmental model.",
+          context: "Unlike Türkiye's central religion-versus-secularism struggle, South Korea's modern state path centered on post-war reconstruction, security pressures, and growth mobilization.",
+          kemalPct,
+          parkPct
+        };
+      }
+    }
+
+    function renderResult() {
+      const bCount = answers.filter((x) => x === "B").length;
+      const aCount = questions.length - bCount;
+      const profile = getResultProfile(bCount);
+
+      document.getElementById("result-tier").textContent = profile.tier;
+      document.getElementById("result-title").textContent = profile.title;
+      document.getElementById("result-desc").textContent = profile.desc;
+      document.getElementById("context-note").textContent = profile.context;
+      document.getElementById("score-readout").textContent =
+        `Kemal ${profile.kemalPct}% (${aCount}/6)  —  Park ${profile.parkPct}% (${bCount}/6)`;
+
+      // Marker position: 0% is left (Kemal), 100% is right (Park)
+      document.getElementById("spectrum-marker").style.left = `${profile.parkPct}%`;
+
+      showScreen(resultScreen);
+    }
+
+    function resetQuiz() {
+      answers = Array(questions.length).fill(null);
+      currentIdx = 0;
+      renderQuestion();
+      showScreen(quizScreen);
+    }
+
+    startBtn.addEventListener("click", () => {
+      resetQuiz();
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (currentIdx > 0) {
+        currentIdx -= 1;
+        renderQuestion();
+      }
+    });
+
+    restartMidBtn.addEventListener("click", () => {
+      resetQuiz();
+    });
+
+    retryBtn.addEventListener("click", () => {
+      resetQuiz();
+    });
+  </script>
+</body>
+</html>
