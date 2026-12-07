@@ -7,14 +7,14 @@
   <style>
     :root {
       --bg: #111111;
-      --card: #1b1b1b;
-      --card-hover: #242424;
-      --text: #f5f5f3;
-      --muted: #b5b5b0;
-      --border: #2e2e2e;
-      --kemal: #e11d48;
-      --park: #2563eb;
-      --accent: #facc15;
+      --card: #191919;
+      --card-hover: #232323;
+      --text: #f3efe6;
+      --muted: #b8b2a6;
+      --border: #2e2c28;
+      --kemal: #c8b89a;
+      --park: #9e3b33;
+      --accent: #d4b475;
     }
 
     * {
@@ -31,12 +31,31 @@
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 28px 16px 60px;
+      padding: 28px 16px 64px;
     }
 
     .container {
       width: 100%;
-      max-width: 680px;
+      max-width: 720px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    /* Start screen */
+    .hero-banner {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 180, 117, 0.25);
+      margin-bottom: 22px;
     }
 
     .badge {
@@ -46,16 +65,16 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--accent);
-      border: 1px solid rgba(250, 204, 21, 0.35);
+      border: 1px solid rgba(212, 180, 117, 0.35);
       padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     h1 {
-      font-size: clamp(28px, 5vw, 40px);
+      font-size: clamp(32px, 6vw, 46px);
       font-weight: 800;
-      line-height: 1.15;
+      line-height: 1.1;
       letter-spacing: -0.02em;
       margin-bottom: 12px;
     }
@@ -66,14 +85,24 @@
       margin-bottom: 24px;
     }
 
-    .card {
-      background: var(--card);
-      border: 2px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
-      margin-bottom: 16px;
+    .primary-btn {
+      background: var(--accent);
+      color: #14120f;
+      border: none;
+      border-radius: 12px;
+      padding: 15px 26px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
     }
 
+    .primary-btn:hover {
+      opacity: 0.93;
+      transform: translateY(-1px);
+    }
+
+    /* Quiz screen */
     .progress-wrap {
       margin-bottom: 18px;
     }
@@ -90,7 +119,7 @@
     .progress-track {
       width: 100%;
       height: 8px;
-      background: #2b2b2b;
+      background: #292929;
       border-radius: 999px;
       overflow: hidden;
     }
@@ -142,7 +171,7 @@
       font-size: 13px;
       padding: 2px 8px;
       border-radius: 6px;
-      background: #27272a;
+      background: #262626;
       color: var(--text);
       flex-shrink: 0;
       margin-top: 2px;
@@ -152,7 +181,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 14px;
+      margin-top: 16px;
     }
 
     .ghost-btn {
@@ -175,23 +204,7 @@
       cursor: not-allowed;
     }
 
-    .primary-btn {
-      background: var(--accent);
-      color: #111111;
-      border: none;
-      border-radius: 12px;
-      padding: 14px 22px;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: opacity 0.15s ease;
-    }
-
-    .primary-btn:hover {
-      opacity: 0.92;
-    }
-
-    /* Result styles */
+    /* Result screen */
     .result-tier {
       font-size: 13px;
       font-weight: 700;
@@ -204,8 +217,23 @@
     .result-title {
       font-size: clamp(24px, 4.5vw, 32px);
       font-weight: 800;
-      margin-bottom: 10px;
+      margin-bottom: 16px;
       line-height: 1.2;
+    }
+
+    .result-visual-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .result-img {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      border-radius: 14px;
+      border: 1px solid rgba(212, 180, 117, 0.28);
+      display: block;
     }
 
     .result-desc {
@@ -222,14 +250,14 @@
       margin-bottom: 8px;
     }
 
-    .kemal-text { color: #fb7185; }
-    .park-text { color: #60a5fa; }
+    .kemal-text { color: var(--kemal); }
+    .park-text { color: #d6685e; }
 
     .spectrum-bar {
       position: relative;
       height: 18px;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--kemal) 0%, #52525b 50%, var(--park) 100%);
+      background: linear-gradient(90deg, var(--kemal) 0%, #686258 50%, var(--park) 100%);
       margin-bottom: 10px;
     }
 
@@ -240,9 +268,9 @@
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      background: #ffffff;
+      background: #f3efe6;
       border: 4px solid #111111;
-      box-shadow: 0 0 0 2px #ffffff;
+      box-shadow: 0 0 0 2px #f3efe6;
       transition: left 0.35s ease;
     }
 
@@ -282,12 +310,13 @@
   <div class="container">
     <!-- Start Screen -->
     <div id="start-screen" class="card">
+      <img src="banner.png" alt="Kemal vs. Park Leadership Spectrum Banner" class="hero-banner" />
       <div class="badge">Comparative Politics Interactive</div>
-      <h1>Kemal vs. Park<br/>Leadership Spectrum</h1>
+      <h1>Kemal vs. Park Leadership Spectrum</h1>
       <p class="subtitle">
         Answer 6 short questions to see where your modernization and leadership instincts fall between Mustafa Kemal Atatürk and Park Chung-hee.
       </p>
-      <button id="start-btn" class="primary-btn">Start the 6-Question Check</button>
+      <button id="start-btn" class="primary-btn">Get Started</button>
     </div>
 
     <!-- Quiz Screen -->
@@ -315,6 +344,11 @@
     <div id="result-screen" class="card hidden">
       <div id="result-tier" class="result-tier"></div>
       <h2 id="result-title" class="result-title"></h2>
+
+      <div class="result-visual-wrap">
+        <img id="result-img" src="" alt="Leadership Result Visual" class="result-img" />
+      </div>
+
       <p id="result-desc" class="result-desc"></p>
 
       <div class="spectrum-labels">
@@ -381,7 +415,6 @@
       }
     ];
 
-    // answers[i] stores 'A' or 'B'
     let answers = Array(questions.length).fill(null);
     let currentIdx = 0;
 
@@ -421,7 +454,7 @@
         const btn = document.createElement("button");
         btn.className = "option-btn";
         if (answers[currentIdx] === choice) {
-          btn.style.borderColor = "#facc15";
+          btn.style.borderColor = "#d4b475";
         }
 
         const tag = document.createElement("span");
@@ -449,7 +482,6 @@
     }
 
     function getResultProfile(bCount) {
-      // bCount is 0..6; Park percentage = (bCount / 6) * 100, Kemal = 100 - parkPct
       const parkPct = Math.round((bCount / questions.length) * 100);
       const kemalPct = 100 - parkPct;
 
@@ -457,6 +489,8 @@
         return {
           tier: "Tier 1 · Strong Kemal Pole (83–100% Kemal)",
           title: "Institutional & Secular Reformer",
+          imgSrc: "result_kemal.png",
+          imgAlt: "Mustafa Kemal result illustration",
           desc: "Your answers lean heavily toward structural institutional change, state-led secularism, and strict sovereignty guardrails characteristic of Mustafa Kemal's state-building model.",
           context: "In Türkiye, top-down secularization and identity shifts unfolded across a sharp centre-periphery divide and minority/assimilation tensions.",
           kemalPct,
@@ -466,6 +500,8 @@
         return {
           tier: "Tier 2 · Kemal-Leaning (67% Kemal / 33% Park)",
           title: "Kemal-Leaning State Builder",
+          imgSrc: "result_kemal.png",
+          imgAlt: "Mustafa Kemal-leaning result illustration",
           desc: "You prioritize systemic and identity-driven reform from the top while leaving room for practical economic or security adjustments.",
           context: "Comparing institutional redesign with developmental mobilization highlights how state authority operates differently across historical settings.",
           kemalPct,
@@ -475,6 +511,8 @@
         return {
           tier: "Tier 3 · Balanced Center (50% Kemal / 50% Park)",
           title: "Dual-Track Modernizer",
+          imgSrc: "4_result_middle.png",
+          imgAlt: "Balanced dual-track leadership illustration",
           desc: "You split evenly between institutional/identity transformation and pragmatic growth/mobilization—reflecting how both leaders used top-down power in distinct ways.",
           context: "Even when leaders share top-down drive and national identity themes, outcomes diverge between secularization/centre-periphery dynamics and targeted developmental mobilization like Saemaul Undong.",
           kemalPct,
@@ -484,6 +522,8 @@
         return {
           tier: "Tier 4 · Park-Leaning (33% Kemal / 67% Park)",
           title: "Park-Leaning Growth Strategist",
+          imgSrc: "park_result.png",
+          imgAlt: "Park Chung-hee-leaning result illustration",
           desc: "Your choices favor concrete economic targets, external linkages, and organized mobilization while retaining elements of top-down structural reform.",
           context: "South Korea's trajectory combined centralized planning and rural mobilization such as Saemaul Undong with outward economic and security alignment.",
           kemalPct,
@@ -493,6 +533,8 @@
         return {
           tier: "Tier 5 · Strong Park Pole (83–100% Park)",
           title: "Developmental & Pragmatic Mobilizer",
+          imgSrc: "park_result.png",
+          imgAlt: "Park Chung-hee result illustration",
           desc: "You lean strongly toward measurable economic growth, infrastructure and export expansion, and practical security/economic alignment associated with Park Chung-hee's developmental model.",
           context: "Unlike Türkiye's central religion-versus-secularism struggle, South Korea's modern state path centered on post-war reconstruction, security pressures, and growth mobilization.",
           kemalPct,
@@ -508,12 +550,16 @@
 
       document.getElementById("result-tier").textContent = profile.tier;
       document.getElementById("result-title").textContent = profile.title;
+
+      const resultImg = document.getElementById("result-img");
+      resultImg.src = profile.imgSrc;
+      resultImg.alt = profile.imgAlt;
+
       document.getElementById("result-desc").textContent = profile.desc;
       document.getElementById("context-note").textContent = profile.context;
       document.getElementById("score-readout").textContent =
         `Kemal ${profile.kemalPct}% (${aCount}/6)  —  Park ${profile.parkPct}% (${bCount}/6)`;
 
-      // Marker position: 0% is left (Kemal), 100% is right (Park)
       document.getElementById("spectrum-marker").style.left = `${profile.parkPct}%`;
 
       showScreen(resultScreen);
